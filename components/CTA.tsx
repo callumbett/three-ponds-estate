@@ -26,7 +26,7 @@ export default function CTA() {
             Settle into your place within it.
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-charcoal-soft">
-            Direct rates from AU$239 a night — stay two nights and save 5%,
+            Direct rates from AU$261 a night — stay two nights and save 5%,
             three or more and save 10%. Same-day enquiries answered, usually
             within the hour.
           </p>
