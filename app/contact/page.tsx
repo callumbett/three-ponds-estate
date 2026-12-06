@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { buildOpenGraph } from "@/lib/seo";
 import { Booking } from "@/components/booking";
-import MotionReveal from "@/components/MotionReveal";
 
 export const metadata: Metadata = {
   title: "Contact & Book",
@@ -22,7 +21,7 @@ export default function ContactPage() {
       {/* Page masthead — editorial language to match Hero / Explore */}
       <section className="bg-parchment pt-48 pb-16 sm:pt-60 sm:pb-20">
         <div className="mx-auto max-w-3xl px-6 sm:px-10">
-          <MotionReveal>
+          <div>
             <p className="metadata">Contact &amp; Book</p>
             <span
               aria-hidden
@@ -35,7 +34,7 @@ export default function ContactPage() {
               Book directly through our reservations engine for instant
               confirmation, or send a quiet note and we&apos;ll be in touch.
             </p>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 
@@ -43,7 +42,7 @@ export default function ContactPage() {
       <section className="bg-parchment pb-24 sm:pb-32">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 sm:px-10 lg:grid-cols-12 lg:gap-20">
           {/* Book direct — slim editorial panel */}
-          <MotionReveal className="lg:col-span-5">
+          <div className="lg:col-span-5">
             <div className="border-t border-line pt-10">
               <p className="metadata">01 · Book direct</p>
               <h2 className="mt-4 font-serif text-3xl leading-[1.1] tracking-[-0.015em] sm:text-4xl">
@@ -109,10 +108,10 @@ export default function ContactPage() {
                 </div>
               </dl>
             </div>
-          </MotionReveal>
+          </div>
 
           {/* Or reach us directly */}
-          <MotionReveal delay={0.1} className="lg:col-span-7">
+          <div className="lg:col-span-7">
             <div className="border-t border-line pt-10">
               <p className="metadata">02 · Or reach us directly</p>
               <h2 className="mt-4 font-serif text-3xl leading-[1.1] tracking-[-0.015em] sm:text-4xl">
@@ -148,14 +147,14 @@ export default function ContactPage() {
                 </div>
               </dl>
             </div>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 
       {/* A signed note from the owners — gives the page warmth */}
       <section className="bg-parchment-deep py-24 sm:py-32">
         <div className="mx-auto max-w-3xl px-6 text-center sm:px-10">
-          <MotionReveal>
+          <div>
             <p className="metadata">A note from the hosts</p>
             <p className="mt-8 font-serif text-2xl italic leading-relaxed text-charcoal sm:text-3xl">
               We built three quiet rooms on land we already loved.
@@ -166,7 +165,7 @@ export default function ContactPage() {
             <p className="mt-8 font-serif text-base text-charcoal-soft sm:text-lg">
               — Mark &amp; Gillian
             </p>
-          </MotionReveal>
+          </div>
         </div>
       </section>
     </>

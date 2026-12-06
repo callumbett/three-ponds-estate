@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Booking } from "./booking";
-import MotionReveal from "./MotionReveal";
 
 export default function CTA() {
   return (
@@ -19,7 +18,7 @@ export default function CTA() {
       </div>
 
       <div className="relative mx-auto max-w-7xl px-6 sm:px-10">
-        <MotionReveal className="max-w-2xl">
+        <div className="max-w-2xl">
           <p className="eyebrow">Book direct</p>
           <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-6xl">
             The country is wide.<br />
@@ -33,7 +32,7 @@ export default function CTA() {
           <div className="mt-10">
             <Booking.PrimaryTrigger label="Book Now" />
           </div>
-        </MotionReveal>
+        </div>
       </div>
     </section>
   );

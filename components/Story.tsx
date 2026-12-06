@@ -25,7 +25,7 @@ export default function Story() {
           </div>
         </MotionReveal>
 
-        <MotionReveal delay={0.15} className="md:col-span-6 md:col-start-7 md:self-center">
+        <div className="md:col-span-6 md:col-start-7 md:self-center">
           <SectionEyebrow>Our Story</SectionEyebrow>
           <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
             A quiet act of stewardship,<br className="hidden sm:block" />
@@ -40,14 +40,14 @@ export default function Story() {
           </p>
           <Link
             href="/story"
-            className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-corten hover:gap-3 transition-all"
+            className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-corten hover:gap-3 transition-[gap] duration-200 ease-out"
           >
             Read the full story
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
               <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </Link>
-        </MotionReveal>
+        </div>
       </div>
     </section>
   );

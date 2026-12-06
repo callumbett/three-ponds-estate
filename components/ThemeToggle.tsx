@@ -47,6 +47,20 @@ export default function ThemeToggle() {
     if (phase !== "idle") return;
     const next: Theme = theme === "light" ? "dark" : "light";
 
+    // Reduced motion: no curtain, no timers — switch instantly. (The CSS
+    // reduce rule already made the curtain itself instant, but the
+    // setTimeouts still held the theme change back ~1.1s.)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(next);
+      try {
+        localStorage.setItem(STORAGE_KEY, next);
+      } catch {
+        /* localStorage may be unavailable (private browsing, etc.) */
+      }
+      document.documentElement.classList.toggle("dark", next === "dark");
+      return;
+    }
+
     // Curtain colour = the BG of the theme we're transitioning *to*.
     // Reads the resolved CSS variable so we always get the live value
     // (rather than a hardcoded duplicate).
@@ -98,7 +112,7 @@ export default function ThemeToggle() {
           theme === "light" ? "Switch to dark mode" : "Switch to light mode"
         }
         aria-pressed={theme === "dark"}
-        className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-parchment-deep text-charcoal transition-all duration-200 ease-out hover:scale-105 hover:bg-parchment-deep/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-corten focus-visible:outline-offset-4 active:scale-95"
+        className="group relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-parchment-deep text-charcoal transition-[transform,background-color] duration-200 ease-out hover:scale-105 hover:bg-parchment-deep/80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-corten focus-visible:outline-offset-4 active:scale-95"
       >
         {theme === "light" ? <MoonIcon /> : <SunIcon />}
       </button>

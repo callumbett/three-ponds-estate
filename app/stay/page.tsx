@@ -25,7 +25,7 @@ export default function StayPage() {
       {/* Page intro */}
       <section className="bg-parchment pt-48 pb-16 sm:pt-60 sm:pb-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <MotionReveal className="max-w-3xl">
+          <div className="max-w-3xl">
             <SectionEyebrow>The Pods</SectionEyebrow>
             <h1 className="mt-5 font-serif text-5xl leading-tight sm:text-7xl">
               Three considered pods,<br />
@@ -36,7 +36,7 @@ export default function StayPage() {
               They share a fire pit, a BBQ, and the same wide horizon. Pick the
               one that matches the time of day you want to keep.
             </p>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 
@@ -66,7 +66,7 @@ export default function StayPage() {
                           fill
                           sizes="(min-width: 768px) 60vw, 100vw"
                           quality={85}
-                          className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                          className="object-cover"
                         />
                       </div>
                     </Link>
@@ -81,7 +81,7 @@ export default function StayPage() {
                     <div className="mt-8 flex items-center gap-6">
                       <Link
                         href={`/stay/${pod.slug}`}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-corten hover:gap-3 transition-all"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-corten hover:gap-3 transition-[gap] duration-200 ease-out"
                       >
                         See {pod.name}
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">

@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import StickyBookNow from "@/components/StickyBookNow";
 import ClickTracker from "@/components/ClickTracker";
+import MotionProvider from "@/components/MotionProvider";
 import { Booking } from "@/components/booking";
 import "./globals.css";
 
@@ -211,6 +212,7 @@ gtag('config', 'G-8LCXR9LWH5');`,
         />
       </head>
       <body className="min-h-full flex flex-col bg-parchment text-charcoal">
+        <MotionProvider>
         <Booking.Provider>
           <Nav />
           <main className="relative flex-1">
@@ -221,6 +223,7 @@ gtag('config', 'G-8LCXR9LWH5');`,
           <Booking.Modal />
           <ClickTracker />
         </Booking.Provider>
+        </MotionProvider>
         <Analytics />
         <SpeedInsights />
         {/*

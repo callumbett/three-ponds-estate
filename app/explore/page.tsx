@@ -134,7 +134,7 @@ export default function ExplorePage() {
       {/* Page masthead */}
       <section className="bg-parchment pt-48 pb-16 sm:pt-60 sm:pb-24">
         <div className="mx-auto max-w-3xl px-6 sm:px-10">
-          <MotionReveal>
+          <div>
             <p className="metadata">The Region · Riverina · NSW</p>
             <span
               aria-hidden
@@ -147,7 +147,7 @@ export default function ExplorePage() {
               The Riverina is a slower country. A handful of places we&apos;d
               point a guest to — starting across the road and working outward.
             </p>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 
@@ -166,7 +166,7 @@ export default function ExplorePage() {
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                       quality={85}
-                      className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                      className="object-cover"
                     />
                   </div>
                   <p className="metadata mt-5 text-corten">{place.eyebrow}</p>
@@ -181,7 +181,7 @@ export default function ExplorePage() {
                       href={place.bodyLink.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-corten transition-all hover:gap-2"
+                      className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-corten transition-[gap] duration-200 ease-out hover:gap-2"
                     >
                       {place.bodyLink.label}
                       <Arrow />
@@ -197,14 +197,14 @@ export default function ExplorePage() {
       {/* Quiet closing */}
       <section className="bg-parchment-deep py-24 sm:py-28">
         <div className="mx-auto max-w-3xl px-6 text-center sm:px-10">
-          <MotionReveal>
+          <div>
             <p className="metadata">All distances from the estate gate</p>
             <p className="mt-6 font-serif text-2xl italic leading-snug text-charcoal sm:text-3xl">
               The country starts wide and stays that way.
               <br className="hidden sm:block" />
               Come and see.
             </p>
-          </MotionReveal>
+          </div>
         </div>
       </section>
     </>

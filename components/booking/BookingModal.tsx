@@ -118,8 +118,8 @@ export default function BookingModal() {
             className="fixed inset-0 z-[60] flex items-stretch justify-center sm:items-center sm:p-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            exit={{ opacity: 0, transition: { duration: 0.15 } }}
+            transition={{ duration: 0.2 }}
             onClick={close}
             role="dialog"
             aria-modal="true"
@@ -147,10 +147,12 @@ export default function BookingModal() {
                * before our modal edge.
                */
               className="relative flex w-full flex-col overflow-hidden bg-parchment shadow-2xl h-[100dvh] sm:h-[min(92vh,900px)] sm:max-w-5xl sm:rounded-2xl"
-              initial={{ opacity: 0, y: 20, scale: 0.98 }}
+              // Enter: 240ms rise + settle. Exit: 150ms fade only —
+              // exits stay quieter than enters (motion audit, Dec 2026).
+              initial={{ opacity: 0, y: 8, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 20, scale: 0.98 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              exit={{ opacity: 0, transition: { duration: 0.15, ease: "easeOut" } }}
+              transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e: MouseEvent) => e.stopPropagation()}
             >
               {/*

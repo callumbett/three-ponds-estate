@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { buildOpenGraph } from "@/lib/seo";
 import Link from "next/link";
-import MotionReveal from "@/components/MotionReveal";
 import SectionEyebrow from "@/components/SectionEyebrow";
 
 export const metadata: Metadata = {
@@ -140,7 +139,7 @@ export default function FAQPage() {
     <>
       <section className="bg-parchment pt-48 pb-16 sm:pt-60 sm:pb-24">
         <div className="mx-auto max-w-3xl px-6 sm:px-10">
-          <MotionReveal>
+          <div>
             <SectionEyebrow>Frequently asked</SectionEyebrow>
             <h1 className="mt-5 font-serif text-5xl leading-tight sm:text-6xl">
               The questions we hear most.
@@ -162,14 +161,14 @@ export default function FAQPage() {
               </a>
               .
             </p>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 
       <section className="bg-parchment pb-32">
         <div className="mx-auto max-w-3xl px-6 sm:px-10">
-          {faqs.map((group, gi) => (
-            <MotionReveal key={group.group} delay={gi * 0.05}>
+          {faqs.map((group) => (
+            <div key={group.group}>
               <div className="mt-24 first:mt-0">
                 {/* Section header — short corten hairline + serif title.
                     Gives each group a clear visual lift off the
@@ -186,7 +185,7 @@ export default function FAQPage() {
                   {group.items.map((item, i) => (
                     <details
                       key={i}
-                      className="group border-t border-line py-7 transition-colors duration-200 ease-out last:border-b open:bg-parchment-deep/30"
+                      className="faq-item group border-t border-line py-7 transition-colors duration-200 ease-out last:border-b open:bg-parchment-deep/30"
                     >
                       <summary className="flex cursor-pointer items-start justify-between gap-6 list-none [&::-webkit-details-marker]:hidden">
                         <h3 className="flex-1 font-serif text-lg leading-snug text-charcoal transition-colors duration-150 group-hover:text-corten sm:text-xl">
@@ -194,7 +193,7 @@ export default function FAQPage() {
                         </h3>
                         <span
                           aria-hidden
-                          className="mt-1 shrink-0 text-charcoal-soft/60 transition-transform duration-300 ease-out group-open:rotate-45"
+                          className="mt-1 shrink-0 text-charcoal-soft/60 transition-transform duration-[220ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-open:rotate-45"
                         >
                           <svg
                             width="20"
@@ -216,11 +215,11 @@ export default function FAQPage() {
                   ))}
                 </div>
               </div>
-            </MotionReveal>
+            </div>
           ))}
 
           {/* CTA — back to booking */}
-          <MotionReveal>
+          <div>
             <div className="mt-24 border-t border-line pt-12">
               <p className="eyebrow">Ready when you are</p>
               <h2 className="mt-4 font-serif text-3xl leading-tight">
@@ -234,7 +233,7 @@ export default function FAQPage() {
               <div className="mt-6">
                 <Link
                   href="/stay"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-corten transition-all hover:gap-3"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-corten transition-[gap] duration-200 ease-out hover:gap-3"
                 >
                   See the three pods
                   <svg
@@ -254,7 +253,7 @@ export default function FAQPage() {
                 </Link>
               </div>
             </div>
-          </MotionReveal>
+          </div>
         </div>
       </section>
     </>

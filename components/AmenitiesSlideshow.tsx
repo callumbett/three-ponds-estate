@@ -121,7 +121,7 @@ export default function AmenitiesSlideshow({
               aria-current={active ? "true" : undefined}
               onClick={() => setIndex(i)}
               className={[
-                "h-1.5 rounded-full transition-all duration-300 ease-out",
+                "h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out",
                 "focus-visible:outline focus-visible:outline-1 focus-visible:outline-corten focus-visible:outline-offset-4",
                 active
                   ? "w-8 bg-charcoal"

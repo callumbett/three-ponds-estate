@@ -84,7 +84,7 @@ export default async function PodDetailPage({
       {/* Intro + spec */}
       <section className="bg-parchment py-24 sm:py-32">
         <div className="mx-auto grid max-w-7xl gap-16 px-6 sm:px-10 md:grid-cols-12">
-          <MotionReveal className="md:col-span-7">
+          <div className="md:col-span-7">
             <SectionEyebrow>The room</SectionEyebrow>
             <h2 className="mt-5 font-serif text-3xl leading-[1.1] tracking-[-0.015em] sm:text-4xl">
               {pod.intro}
@@ -99,9 +99,9 @@ export default async function PodDetailPage({
                 From AU${pod.fromAud} <span className="text-charcoal-soft/70">/ night</span>
               </p>
             </div>
-          </MotionReveal>
+          </div>
 
-          <MotionReveal delay={0.1} className="md:col-span-5">
+          <div className="md:col-span-5">
             <dl className="border-t border-line">
               {pod.spec.map((s) => (
                 <div
@@ -115,20 +115,20 @@ export default async function PodDetailPage({
                 </div>
               ))}
             </dl>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 
       {/* Gallery — click any image for a full-screen lightbox */}
       <section className="bg-parchment-deep py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <MotionReveal>
+          <div>
             <SectionEyebrow>Gallery</SectionEyebrow>
             <h2 className="mt-5 font-serif text-3xl sm:text-4xl">A walk through.</h2>
             <p className="mt-3 text-sm text-charcoal-soft">
               Tap any frame to open it full-screen.
             </p>
-          </MotionReveal>
+          </div>
 
           <PodGallery images={pod.gallery} />
         </div>
@@ -137,7 +137,7 @@ export default async function PodDetailPage({
       {/* Amenities — editorial numbered list */}
       <section className="bg-parchment py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 sm:px-10">
-          <MotionReveal className="max-w-2xl">
+          <div className="max-w-2xl">
             <SectionEyebrow>Amenities</SectionEyebrow>
             <h2 className="mt-5 font-serif text-3xl leading-[1.1] sm:text-4xl">
               Quietly equipped.
@@ -146,12 +146,11 @@ export default async function PodDetailPage({
               Everything you need, nothing in the way. Each pod is fitted to
               the same standard.
             </p>
-          </MotionReveal>
+          </div>
 
           <ul className="mt-14 grid gap-x-12 gap-y-0 sm:grid-cols-2">
             {pod.amenities.map((a, i) => (
-              <MotionReveal key={a} delay={i * 0.04}>
-                <li className="flex items-baseline gap-5 border-t border-line py-5">
+              <li key={a} className="flex items-baseline gap-5 border-t border-line py-5">
                   <span className="metadata shrink-0 text-corten">
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -159,7 +158,6 @@ export default async function PodDetailPage({
                     {a}
                   </span>
                 </li>
-              </MotionReveal>
             ))}
           </ul>
         </div>
@@ -168,7 +166,7 @@ export default async function PodDetailPage({
       {/* Where we are — text on the left, square map on the right */}
       <section className="bg-parchment py-24 sm:py-32">
         <div className="mx-auto grid max-w-7xl items-start gap-12 px-6 sm:px-10 md:grid-cols-12 md:gap-16">
-          <MotionReveal className="md:col-span-5">
+          <div className="md:col-span-5">
             <SectionEyebrow>Where we are</SectionEyebrow>
             <h2 className="mt-5 font-serif text-3xl leading-tight sm:text-4xl">
               79 Airport Street, Temora.
@@ -183,7 +181,7 @@ export default async function PodDetailPage({
                 href="https://www.google.com/maps/place/Three+Ponds+Estate/@-34.4240369,147.5172122,17z/data=!4m9!3m8!1s0x6b190f1eb6a813fb:0x684a709a0169c2cb!5m2!4m1!1i2!8m2!3d-34.4240369!4d147.5197925!16s%2Fg%2F11kjg1t5lz"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-corten transition-all hover:gap-3"
+                className="inline-flex items-center gap-2 text-corten transition-[gap] duration-200 ease-out hover:gap-3"
               >
                 Open in Google Maps
                 <svg
@@ -206,7 +204,7 @@ export default async function PodDetailPage({
                 href="https://www.google.com/maps/dir/?api=1&destination=79+Airport+Street+Temora+NSW+2666"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-corten transition-all hover:gap-3"
+                className="inline-flex items-center gap-2 text-corten transition-[gap] duration-200 ease-out hover:gap-3"
               >
                 Get directions
                 <svg
@@ -225,7 +223,7 @@ export default async function PodDetailPage({
                 </svg>
               </a>
             </div>
-          </MotionReveal>
+          </div>
 
           <MotionReveal delay={0.1} className="md:col-span-7">
             <div className="relative aspect-square w-full overflow-hidden rounded-sm border border-line">
@@ -255,7 +253,7 @@ export default async function PodDetailPage({
               fill
               sizes="100vw"
               quality={85}
-              className="object-cover transition-transform duration-[1400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+              className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/55 to-charcoal/35" />
 
@@ -273,7 +271,7 @@ export default async function PodDetailPage({
               <p className="mt-3 max-w-xl font-serif italic text-base leading-snug text-parchment/90 [text-shadow:0_1px_10px_rgba(0,0,0,0.55)] sm:text-lg">
                 {next.tagline}
               </p>
-              <span className="mt-8 inline-flex items-center gap-2 text-sm tracking-wide text-parchment transition-all group-hover:gap-3 [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">
+              <span className="mt-8 inline-flex items-center gap-2 text-sm tracking-wide text-parchment transition-[gap] duration-200 ease-out group-hover:gap-3 [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]">
                 See {next.name}
                 <svg
                   width="14"

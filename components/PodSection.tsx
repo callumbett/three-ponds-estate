@@ -67,7 +67,7 @@ export default function PodSection() {
                    * bottom is flat. Crossfading images live inside.
                    */}
                   <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-none bg-parchment-deep">
-                    <div className="absolute inset-0 transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
+                    <div className="absolute inset-0 transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
                       <ImageCrossfader
                         images={slideshowImages}
                         intervalMs={4500}
@@ -93,7 +93,7 @@ export default function PodSection() {
                     {pod.intro}
                   </p>
 
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-corten transition-all group-hover:gap-3">
+                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-corten transition-[gap] duration-200 ease-out group-hover:gap-3">
                     Discover {pod.name.replace("The ", "")}
                     <svg
                       width="14"

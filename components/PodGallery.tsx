@@ -120,7 +120,7 @@ function Tile({
         fill
         sizes="(min-width: 768px) 50vw, 100vw"
         quality={85}
-        className="object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+        className="object-cover"
       />
       <span
         aria-hidden

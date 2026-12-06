@@ -228,3 +228,27 @@ html::-webkit-scrollbar-thumb:hover {
   height: 100% !important;
   max-height: none !important;
 }
+
+/* ----------  FAQ accordion  ----------
+   Native <details>: animate the answer region open/closed (220ms height +
+   opacity) to match the + icon's rotation. Progressive enhancement —
+   browsers without ::details-content / interpolate-size simply snap open
+   as before. The global reduced-motion rule above collapses the
+   transition for visitors who ask for less motion. */
+.faq-item {
+  interpolate-size: allow-keywords;
+}
+.faq-item::details-content {
+  height: 0;
+  opacity: 0;
+  overflow: clip;
+  transition:
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    content-visibility 220ms allow-discrete;
+}
+.faq-item[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+

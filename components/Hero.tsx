@@ -153,7 +153,7 @@ export default function Hero() {
         className="absolute bottom-6 left-1/2 -translate-x-1/2 text-parchment/70 [text-shadow:0_1px_8px_rgba(0,0,0,0.55)]"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.8, duration: 1 }}
+        transition={{ delay: 0.8, duration: 0.6 }}
       >
         <div className="flex flex-col items-center gap-2">
           <span className="metadata text-parchment/80">Scroll</span>

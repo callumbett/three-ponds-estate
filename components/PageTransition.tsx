@@ -25,13 +25,13 @@ import type { ReactNode } from "react";
 export default function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const reduceMotion = useReducedMotion() ?? false;
-  const duration = reduceMotion ? 0 : 0.5;
+  const duration = reduceMotion ? 0 : 0.2;
 
   return (
     <motion.div
       key={pathname}
-      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
       transition={{ duration, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}

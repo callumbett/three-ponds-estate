@@ -22,12 +22,12 @@ export default function StoryPage() {
     <>
       <section className="bg-parchment pt-48 pb-16 sm:pt-60 sm:pb-24">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-10">
-          <MotionReveal>
+          <div>
             <SectionEyebrow className="justify-center">Our Story</SectionEyebrow>
             <h1 className="mt-5 font-serif text-5xl leading-tight sm:text-7xl">
               Built quietly,<br />on land we already loved.
             </h1>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 
@@ -55,7 +55,7 @@ export default function StoryPage() {
       {/* Long-form story */}
       <section className="bg-parchment py-24 sm:py-32">
         <div className="mx-auto max-w-3xl px-6 sm:px-10">
-          <MotionReveal>
+          <div>
             <p className="eyebrow">Mark &amp; Gillian</p>
             <div className="prose-body mt-8">
               <p>
@@ -115,7 +115,7 @@ export default function StoryPage() {
                 luxe, echoed throughout the landscaping.
               </p>
             </div>
-          </MotionReveal>
+          </div>
         </div>
       </section>
     </>

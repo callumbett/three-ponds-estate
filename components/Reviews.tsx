@@ -1,5 +1,4 @@
 import Image from "next/image";
-import MotionReveal from "./MotionReveal";
 import SectionEyebrow from "./SectionEyebrow";
 
 /**
@@ -107,7 +106,7 @@ export default function Reviews() {
          * show as hairlines.
          */}
         <div className="mt-16 grid overflow-hidden rounded-sm border border-line bg-line md:grid-cols-3 md:gap-px">
-          {platforms.map((p, i) => {
+          {platforms.map((p) => {
             const isPlaceholder = p.href === "#";
             const Wrapper = isPlaceholder ? "div" : "a";
             const wrapperProps = isPlaceholder
@@ -120,7 +119,7 @@ export default function Reviews() {
                 };
 
             return (
-              <MotionReveal key={p.name} delay={i * 0.08}>
+              <div key={p.name}>
                 <Wrapper
                   {...wrapperProps}
                   className="group relative flex h-full flex-col bg-parchment p-10 transition-colors duration-200 ease-out hover:bg-parchment-deep focus-visible:outline focus-visible:outline-1 focus-visible:outline-corten focus-visible:-outline-offset-2"
@@ -164,13 +163,13 @@ export default function Reviews() {
 
                   {/* Read-on link — only when href is set */}
                   {!isPlaceholder && (
-                    <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium text-corten transition-all group-hover:gap-3">
+                    <span className="mt-auto inline-flex items-center gap-2 pt-10 text-sm font-medium text-corten transition-[gap] duration-200 ease-out group-hover:gap-3">
                       Read on {p.name}
                       <Arrow />
                     </span>
                   )}
                 </Wrapper>
-              </MotionReveal>
+              </div>
             );
           })}
         </div>

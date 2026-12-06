@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { buildOpenGraph } from "@/lib/seo";
 import Link from "next/link";
-import MotionReveal from "@/components/MotionReveal";
 import SectionEyebrow from "@/components/SectionEyebrow";
 
 export const metadata: Metadata = {
@@ -30,7 +29,7 @@ export default function PrivacyPage() {
     <>
       <section className="bg-parchment pt-48 pb-16 sm:pt-60 sm:pb-24">
         <div className="mx-auto max-w-3xl px-6 sm:px-10">
-          <MotionReveal>
+          <div>
             <SectionEyebrow>Legal</SectionEyebrow>
             <h1 className="mt-5 font-serif text-5xl leading-tight sm:text-6xl">
               Privacy Policy
@@ -48,7 +47,7 @@ export default function PrivacyPage() {
                 year: "numeric",
               })}
             </p>
-          </MotionReveal>
+          </div>
         </div>
       </section>
 

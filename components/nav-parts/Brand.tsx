@@ -26,7 +26,7 @@ export default function NavBrand() {
   // starts large too, then collapses when the user scrolls.
   const transition = reduceMotion
     ? { duration: 0 }
-    : { duration: 1.1, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 };
+    : { duration: 0.6, ease: [0.22, 1, 0.36, 1] as const, delay: 0.1 };
 
   return (
     <motion.div
