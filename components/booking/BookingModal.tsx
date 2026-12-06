@@ -132,6 +132,13 @@ export default function BookingModal() {
                * Mobile: fill the dynamic viewport (`100dvh` — handles
                * iOS Safari's collapsing address bar).
                *
+               * Desktop: fixed height (not h-auto). SiteMinder sizes its
+               * iframe to the *window*, not our container, so with an
+               * auto-height dialog the iframe overflowed and we got two
+               * vertical scrollbars (ours + theirs). A fixed height lets
+               * the iframe fill the panel exactly (see `.ibe > iframe`
+               * in globals.css) so only SiteMinder's own scrollbar shows.
+               *
                * Desktop: width snaps to the SiteMinder embed's natural
                * size. Their booking content is ≈1024 px wide, so we
                * cap at max-w-5xl (1024 px) instead of max-w-6xl
@@ -139,7 +146,7 @@ export default function BookingModal() {
                * of the modal in dark mode where their iframe stops
                * before our modal edge.
                */
-              className="relative flex w-full flex-col overflow-hidden bg-parchment shadow-2xl h-[100dvh] sm:h-auto sm:max-h-[92vh] sm:max-w-5xl sm:rounded-2xl"
+              className="relative flex w-full flex-col overflow-hidden bg-parchment shadow-2xl h-[100dvh] sm:h-[min(92vh,900px)] sm:max-w-5xl sm:rounded-2xl"
               initial={{ opacity: 0, y: 20, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 20, scale: 0.98 }}
@@ -210,8 +217,11 @@ export default function BookingModal() {
 
               {/*
                * Scroll behaviour on the embed container:
-               *  • overflow-y-auto      — vertical scroll allowed
-               *  • overflow-x-hidden    — kills horizontal drag, which
+               *  • overflow-hidden      — this container never scrolls;
+               *                           the SiteMinder iframe fills it
+               *                           and scrolls internally, so
+               *                           there is exactly one scrollbar.
+               *                           Also kills horizontal drag, which
                *                           was letting iOS users pull
                *                           the SiteMinder content
                *                           sideways with one finger
@@ -227,7 +237,7 @@ export default function BookingModal() {
                *                           drags are rejected at the
                *                           gesture-recogniser layer.
                */}
-              <div className="flex flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y bg-parchment">
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden overscroll-contain touch-pan-y bg-parchment">
                 {useEmbed ? (
                   // Mode 1 · SiteMinder inline embed widget.
                   // The SiteMinder JS (loaded in app/layout.tsx) scans for
@@ -247,7 +257,7 @@ export default function BookingModal() {
                   // at scan time, not reactively.
                   <div
                     key={`ibe-${open}-${filter?.roomTypeId ?? "all"}`}
-                    className="ibe flex-1 min-h-[420px]"
+                    className="ibe relative min-h-0 flex-1"
                     data-region={region}
                     data-channelcode={channelcode}
                     data-widget="embed"

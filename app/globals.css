@@ -214,3 +214,17 @@ html::-webkit-scrollbar-thumb {
 html::-webkit-scrollbar-thumb:hover {
   background-color: var(--color-corten-deep);
 }
+
+/* ----------  SiteMinder booking embed  ----------
+   SiteMinder injects <iframe class="ibe ibefr"> into our `.ibe` div and
+   sizes it from the window height (inline height + max-height), not
+   from our dialog. Pin it to fill the dialog's content area so the
+   iframe is the only thing that scrolls — one scrollbar, not two.
+   !important is required to beat SiteMinder's inline styles. */
+.ibe > iframe {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+}
