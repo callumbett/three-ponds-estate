@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: buildOpenGraph({
     path: "/",
-    title: "Three Ponds Estate | Temora NSW",
+    title: "Three Ponds Estate | Accommodation in Temora, NSW",
     description:
-      "Three Scandinavian-style pods in the open Riverina country, 500 m from Temora Aviation Museum. A quiet, considered stay.",
+      "Boutique accommodation in Temora, NSW: three private Scandinavian-style pods in open Riverina country, 500 m from the Temora Aviation Museum.",
   }),
 };
 

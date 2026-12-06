@@ -21,6 +21,19 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Legacy URLs from the old Lodgify / Google Vacation Rentals listings.
+  // Search Console still shows Google crawling these and they 404'd.
+  // 308 them to the matching live page so any residual link equity and
+  // clicks land somewhere useful.
+  async redirects() {
+    return [
+      { source: "/en/the-uphaz---three-ponds-estate", destination: "/stay/the-uphaz", permanent: true },
+      { source: "/en/the-felix---three-ponds-estate", destination: "/stay/the-felix", permanent: true },
+      { source: "/en/the-ophir---three-ponds-estate", destination: "/stay/the-ophir", permanent: true },
+      { source: "/listing/:path*", destination: "/stay", permanent: true },
+      { source: "/en/:path*", destination: "/stay", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

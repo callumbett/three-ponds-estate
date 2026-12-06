@@ -45,15 +45,19 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://threepondsestate.com"),
   title: {
-    // Shortened to ~31 chars so Google reliably displays it verbatim.
+    // Dec 2026: "Accommodation in Temora" added — Search Console showed
+    // the site at position 20–26 for "accommodation temora" style
+    // queries and the title carried no "accommodation" term. Kept
+    // descriptive (not promotional) and under ~55 chars.
+    // Previously shortened to ~31 chars so Google displays it verbatim.
     // The previous title ("— Boutique Architectural Sanctuary…") was
     // considered promotional and was being rewritten in the SERP.
-    default: "Three Ponds Estate | Temora NSW",
+    default: "Three Ponds Estate | Accommodation in Temora, NSW",
     template: "%s · Three Ponds Estate",
   },
   description:
     // Trimmed from 188 chars to 120 chars — under the 155-char display limit.
-    "Three Scandinavian-style pods in the open Riverina country, 500 m from Temora Aviation Museum. A quiet, considered stay.",
+    "Boutique accommodation in Temora, NSW: three private Scandinavian-style pods in open Riverina country, 500 m from the Temora Aviation Museum.",
   openGraph: {
     title: "Three Ponds Estate",
     description:
