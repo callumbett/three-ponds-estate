@@ -6,24 +6,46 @@ import { pods } from "@/lib/pods";
 import ImageCrossfader from "./ImageCrossfader";
 import SectionEyebrow from "./SectionEyebrow";
 
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.18, delayChildren: 0.05 },
-  },
-};
+const EASE = [0.22, 1, 0.36, 1] as const;
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] as const },
-  },
+/**
+ * Arch reveal — the site's one bespoke scroll moment (motion audit,
+ * Dec 2026). Each pod's arch "rises" into view through its own shape:
+ * a clip-path wipe from the ground up, so the curved top arrives last,
+ * while the photograph inside settles from a slight zoom. Card text
+ * below is NOT animated — it's simply there.
+ *
+ * Reduced motion: the wipe is instant and MotionConfig (see
+ * components/MotionProvider.tsx) drops the scale. IMPORTANT: both the
+ * `hidden` and `visible` states are always defined and the component
+ * always animates to `visible` — never branch `initial` on
+ * useReducedMotion(). The server can't know the visitor's setting, so
+ * it renders `hidden`; branching on the client left reduced-motion
+ * visitors stuck on the invisible server state (the Dec 2026 bug).
+ */
+function archVariants(reduce: boolean) {
+  return {
+    hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+    visible: (i: number) => ({
+      clipPath: "inset(0% 0% 0% 0%)",
+      transition: reduce
+        ? { duration: 0 }
+        : { duration: 0.9, ease: EASE, delay: i * 0.12 },
+    }),
+  };
+}
+
+const settleVariants = {
+  hidden: { scale: 1.08 },
+  visible: (i: number) => ({
+    scale: 1,
+    transition: { duration: 1.3, ease: EASE, delay: i * 0.12 },
+  }),
 };
 
 export default function PodSection() {
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotion() ?? false;
+  const arch = archVariants(reduce);
 
   return (
     <section id="pods" className="bg-parchment py-24 sm:py-32">
@@ -40,13 +62,7 @@ export default function PodSection() {
           </p>
         </div>
 
-        <motion.div
-          className="mt-16 grid gap-10 md:grid-cols-3"
-          variants={reduce ? undefined : containerVariants}
-          initial={reduce ? false : "hidden"}
-          whileInView={reduce ? undefined : "visible"}
-          viewport={{ once: true, amount: 0.15 }}
-        >
+        <div className="mt-16 grid gap-10 md:grid-cols-3">
           {pods.map((pod, idx) => {
             // Cycle the cover + every gallery shot for each card. Stagger
             // the start delays so the three cards don't all switch at once
@@ -55,10 +71,16 @@ export default function PodSection() {
             const startDelayMs = idx * 1300;
 
             return (
+              // The in-view trigger lives on the (unclipped) article and
+              // propagates `visible` to the arch. It can't sit on the arch
+              // itself: a fully clipped element reports no intersection,
+              // so it would never reveal.
               <motion.article
                 key={pod.slug}
-                variants={reduce ? undefined : cardVariants}
                 className="group flex flex-col"
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.25 }}
               >
                 <Link href={`/stay/${pod.slug}`} className="block">
                   {/*
@@ -66,7 +88,16 @@ export default function PodSection() {
                    * curve to meet at the apex (Romanesque arch); the
                    * bottom is flat. Crossfading images live inside.
                    */}
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-none bg-parchment-deep">
+                  <motion.div
+                    className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-none bg-parchment-deep"
+                    custom={idx}
+                    variants={arch}
+                  >
+                    <motion.div
+                      className="absolute inset-0"
+                      custom={idx}
+                      variants={settleVariants}
+                    >
                     <div className="absolute inset-0 transition-transform duration-[600ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">
                       <ImageCrossfader
                         images={slideshowImages}
@@ -78,7 +109,8 @@ export default function PodSection() {
                         showControls
                       />
                     </div>
-                  </div>
+                    </motion.div>
+                  </motion.div>
 
                   <div className="mt-6 flex items-baseline justify-between gap-4">
                     <h3 className="font-serif text-2xl text-charcoal">
@@ -114,7 +146,7 @@ export default function PodSection() {
               </motion.article>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

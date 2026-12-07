@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -16,7 +16,11 @@ type Props = {
 };
 
 /**
- * Lightweight scroll-reveal wrapper. Honors `prefers-reduced-motion`.
+ * Lightweight scroll-reveal wrapper. Reduced motion is handled globally by
+ * MotionConfig (components/MotionProvider.tsx): the rise is dropped and only
+ * the fade remains. Do NOT branch on useReducedMotion() here — the server
+ * renders the hidden state, and a client-only branch left reduced-motion
+ * visitors with permanently invisible content (Dec 2026 bug).
  *
  * Dec 2026 motion audit: use for photography / visual blocks only —
  * never around headings, body copy or utility pages (Terms, FAQ, Contact).
@@ -30,12 +34,6 @@ export default function MotionReveal({
   className,
   once = true,
 }: Props) {
-  const reduce = useReducedMotion();
-
-  if (reduce) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       className={className}

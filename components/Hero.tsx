@@ -95,9 +95,13 @@ export default function Hero() {
         style={{ y: copyY, opacity: copyOpacity }}
       >
         <motion.div
-          variants={reduce ? undefined : containerVariants}
-          initial={reduce ? false : "hidden"}
-          animate={reduce ? false : "visible"}
+          // Always hidden → visible (never branch on `reduce`): the server
+          // renders `hidden`, so a client-only branch left the standfirst
+          // invisible for reduced-motion visitors. MotionConfig drops the
+          // rise for them; only the fade remains.
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
           className="max-w-3xl"
         >
           {/*
